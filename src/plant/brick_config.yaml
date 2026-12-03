@@ -1,0 +1,18 @@
+id: fedemic:plant
+version: 1.0.0
+name: Plant
+description: Reminds you to water your plant.
+author: Federico Micelli
+author_handle: fedemic
+brick_repo: https://github.com/fedemic/plant-brick
+
+category: miscellaneous
+license: MIT
+supported_boards: [unoq, ventunoq]
+variables:
+- name: PLANT_NAME
+  description: the name of your plant
+  default_value: Basil
+- name: WATER_EVERY_DAYS
+  description: how often to water it, in days
+  default_value: "3"

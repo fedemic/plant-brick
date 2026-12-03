@@ -1,0 +1,48 @@
+# Plant
+
+Reminds you to water your plant. A test brick for the Arduino App Bricks registry.
+
+## Overview
+
+The brick reads the name of your plant and how often to water it from the brick settings, and builds a reminder message.
+
+## Features
+
+- Plant name and watering interval set from the App Lab brick settings
+- No containers, no extra Python packages
+
+## Prerequisites
+
+None.
+
+## Code example and usage
+
+```python
+from arduino.app_utils import App
+from plant import Plant
+
+plant = Plant()
+print(plant.reminder())
+
+App.run()
+```
+
+## Configuration
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `PLANT_NAME` | The name of your plant | `Basil` |
+| `WATER_EVERY_DAYS` | How often to water it, in days | `3` |
+
+## Methods
+
+- `Plant()`: reads the settings.
+- `reminder() -> str`: the reminder message.
+
+## Errors
+
+None.
+
+## License
+
+MIT
