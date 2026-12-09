@@ -11,6 +11,7 @@ The brick reads the name of your plant and how often to water it from the brick 
 - Plant name and watering interval set from the App Lab brick settings
 - No containers, no extra Python packages
 - Logs the brick version at start and a counter for every reminder (since 1.1.0)
+- Logs the settings at start, a warning when `WATER_EVERY_DAYS` is not a positive whole number, and a summary every 5 reminders (since 1.2.0)
 
 ## Prerequisites
 
