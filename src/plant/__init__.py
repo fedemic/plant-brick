@@ -1,9 +1,10 @@
+import datetime
 import os
 import time
 
 from arduino.app_utils import Logger
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 logger = Logger(name="plant")
 
@@ -30,4 +31,7 @@ class Plant:
         if self.reminders % SUMMARY_EVERY == 0:
             uptime = int(time.monotonic() - self.started_at)
             logger.info(f"[plant {__version__}] Summary: {self.reminders} reminders in {uptime} s")
+        if self.days.isdigit() and int(self.days) > 0:
+            next_day = datetime.date.today() + datetime.timedelta(days=int(self.days))
+            logger.info(f"[plant {__version__}] Next watering for {self.name}: {next_day.isoformat()}")
         return f"🌱 Remember to water your {self.name} every {self.days} days!"
