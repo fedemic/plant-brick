@@ -4,7 +4,7 @@ import time
 
 from arduino.app_utils import Logger
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 logger = Logger(name="plant")
 
@@ -34,4 +34,6 @@ class Plant:
         if self.days.isdigit() and int(self.days) > 0:
             next_day = datetime.date.today() + datetime.timedelta(days=int(self.days))
             logger.info(f"[plant {__version__}] Next watering for {self.name}: {next_day.isoformat()}")
-        return f"🌱 Remember to water your {self.name} every {self.days} days!"
+        message = f"🌱 Remember to water your {self.name} every {self.days} days!"
+        logger.info(f"[plant {__version__}] Message sent: {message}")
+        return message
