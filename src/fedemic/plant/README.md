@@ -14,6 +14,7 @@ The brick reads the name of your plant and how often to water it from the brick 
 - Logs the settings at start, a warning when `WATER_EVERY_DAYS` is not a positive whole number, and a summary every 5 reminders (since 1.2.0)
 - Logs the next watering date with every reminder (since 1.3.0)
 - Logs the text of every reminder message (since 1.4.0)
+- Imported as `fedemic.plant`, in the namespace layout of the registry (since 2.0.0)
 
 ## Prerequisites
 

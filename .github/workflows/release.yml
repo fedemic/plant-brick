@@ -189,7 +189,7 @@ jobs:
                       fail(f"executable files are not allowed in the zip: `{name}` (chmod -x and commit)")
                   entries.append((parts, info.is_dir()))
               roots = {p[0] for p, _ in entries}
-              if "src" in roots or "bricks" in roots:
+              if "src" in roots:
                   prefix = ""
               elif len(roots) == 1 and any(len(p) > 1 for p, _ in entries):
                   prefix = next(iter(roots))
@@ -199,8 +199,6 @@ jobs:
               rel = [(p, d) for p, d in rel if p]
               files = ["/".join(p) for p, d in rel if not d]
               if not any(p[0] == "src" for p, _ in rel):
-                  if any(p[0] == "bricks" for p, _ in rel):
-                      fail("old layout with the brick in `bricks/<brick_name>/`: move the module to `src/<namespace>/<brick_name>/` (its README.md with it) and its examples to `examples/` at the repository root, next to `src/`")
                   fail("no `src/<namespace>/<brick_name>/` folder found")
               loose = sorted("/".join(p) for p, d in rel if p[0] == "src" and len(p) == 2 and not d)
               if loose:
@@ -227,8 +225,7 @@ jobs:
                   fail(f"{problem} (`{brick_rel}/`)")
               for required in REQUIRED_BRICK_FILES:
                   if f"{brick_rel}/{required}" not in files:
-                      moved = f": the brick documentation moved from `docs/README.md` to `{brick_rel}/README.md`" if required == "README.md" and "docs/README.md" in files else ""
-                      fail(f"`{brick_rel}/{required}` is missing{moved}")
+                      fail(f"`{brick_rel}/{required}` is missing")
               if any(p[:4] == ["src", namespace, brick, "examples"] for p, _ in rel):
                   fail(f"`{brick_rel}/examples/` is not part of the module: move `examples/` to the repository root, next to `src/`")
               misnamed = sorted(f for f in files if f.lower() == "docs/api.md" and f != "docs/API.md")

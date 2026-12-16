@@ -4,7 +4,7 @@ import time
 
 from arduino.app_utils import Logger
 
-__version__ = "1.4.0"
+__version__ = "2.0.0"
 
 logger = Logger(name="plant")
 
