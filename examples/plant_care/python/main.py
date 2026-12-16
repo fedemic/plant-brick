@@ -2,7 +2,7 @@ import time
 
 from arduino.app_utils import App
 
-from plant import Plant
+from fedemic.plant import Plant
 
 plant = Plant()
 
