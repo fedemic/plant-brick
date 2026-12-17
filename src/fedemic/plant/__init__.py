@@ -4,7 +4,7 @@ import time
 
 from arduino.app_utils import Logger
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 logger = Logger(name="plant")
 
@@ -19,7 +19,7 @@ class Plant:
         self.days = os.getenv("WATER_EVERY_DAYS", "3")
         self.reminders = 0
         self.started_at = time.monotonic()
-        logger.info(f"[plant {__version__}] Brick started")
+        logger.info(f"[plant {__version__}] Brick started, loaded as {__name__}")
         logger.info(f"[plant {__version__}] Settings: PLANT_NAME={self.name!r}, WATER_EVERY_DAYS={self.days!r}")
         if not self.days.isdigit() or int(self.days) == 0:
             logger.warning(f"[plant {__version__}] WATER_EVERY_DAYS should be a positive whole number, got {self.days!r}")
